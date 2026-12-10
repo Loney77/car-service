@@ -28,3 +28,20 @@ func TestMarkSold(t *testing.T) {
 		t.Fatal("expected the car to be marked as sold")
 	}
 }
+
+func BenchmarkGetByID(b *testing.B) {
+	ctx := context.Background()
+	service := NewService(repository.NewMemoryRepository(), log.NewNopLogger())
+
+	id, err := service.Create(ctx, car.Car{Brand: "Lada", Model: "Vesta"})
+	if err != nil {
+		b.Fatal(err)
+	}
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		if _, err := service.GetByID(ctx, id); err != nil {
+			b.Fatal(err)
+		}
+	}
+}

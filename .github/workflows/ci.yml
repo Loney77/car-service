@@ -44,3 +44,6 @@ jobs:
         with:
           name: coverage-go-${{ matrix.go-version }}
           path: coverage.out
+          
+      - name: Benchmark
+        run: go test -run='^$' -bench=. -benchmem -count=3 ./implementation
